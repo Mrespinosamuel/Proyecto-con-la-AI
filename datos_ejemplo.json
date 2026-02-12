@@ -1,0 +1,211 @@
+{
+  "pacientes": [
+    {
+      "id": 1707600000001,
+      "nombre": "Juan Carlos López",
+      "cedulla": "1234567890",
+      "edad": 35,
+      "genero": "Masculino",
+      "telefono": "3015551234",
+      "email": "juan@email.com",
+      "direccion": "Calle 5 #123, Apt 401",
+      "fechaRegistro": "2025-02-10T10:00:00.000Z"
+    },
+    {
+      "id": 1707600000002,
+      "nombre": "María Alejandra Rodríguez",
+      "cedulla": "1234567891",
+      "edad": 28,
+      "genero": "Femenino",
+      "telefono": "3015551235",
+      "email": "maria@email.com",
+      "direccion": "Carrera 7 #456",
+      "fechaRegistro": "2025-02-10T10:15:00.000Z"
+    },
+    {
+      "id": 1707600000003,
+      "nombre": "Carlos Eduardo García",
+      "cedulla": "1234567892",
+      "edad": 52,
+      "genero": "Masculino",
+      "telefono": "3015551236",
+      "email": "carlos@email.com",
+      "direccion": "Avenida 9 #789",
+      "fechaRegistro": "2025-02-10T10:30:00.000Z"
+    },
+    {
+      "id": 1707600000004,
+      "nombre": "Lucia Fernández Martínez",
+      "cedulla": "1234567893",
+      "edad": 41,
+      "genero": "Femenino",
+      "telefono": "3015551237",
+      "email": "lucia@email.com",
+      "direccion": "Calle 10 #345",
+      "fechaRegistro": "2025-02-10T10:45:00.000Z"
+    },
+    {
+      "id": 1707600000005,
+      "nombre": "Andrés Felipe Moreno",
+      "cedulla": "1234567894",
+      "edad": 33,
+      "genero": "Masculino",
+      "telefono": "3015551238",
+      "email": "andres@email.com",
+      "direccion": "Carrera 15 #567",
+      "fechaRegistro": "2025-02-10T11:00:00.000Z"
+    }
+  ],
+  "doctores": [
+    {
+      "id": 1707600100001,
+      "nombre": "Dra. María García Silva",
+      "cedulla": "9876543210",
+      "especialidad": "Cardiología",
+      "licencia": "MED-2024-001",
+      "telefono": "3005552345",
+      "email": "maria.garcia@hospital.com",
+      "horario": "Lunes a Viernes 08:00-16:00",
+      "fechaRegistro": "2025-02-10T09:00:00.000Z"
+    },
+    {
+      "id": 1707600100002,
+      "nombre": "Dr. Roberto Jerez Pérez",
+      "cedulla": "9876543211",
+      "especialidad": "Neurología",
+      "licencia": "MED-2024-002",
+      "telefono": "3005552346",
+      "email": "roberto.jerez@hospital.com",
+      "horario": "Martes a Sábado 09:00-17:00",
+      "fechaRegistro": "2025-02-10T09:15:00.000Z"
+    },
+    {
+      "id": 1707600100003,
+      "nombre": "Dra. Catalina Ospina López",
+      "cedulla": "9876543212",
+      "especialidad": "Pediatría",
+      "licencia": "MED-2024-003",
+      "telefono": "3005552347",
+      "email": "catalina.ospina@hospital.com",
+      "horario": "Lunes a Viernes 07:00-15:00",
+      "fechaRegistro": "2025-02-10T09:30:00.000Z"
+    },
+    {
+      "id": 1707600100004,
+      "nombre": "Dr. Felipe Martínez Ruiz",
+      "cedulla": "9876543213",
+      "especialidad": "Traumatología",
+      "licencia": "MED-2024-004",
+      "telefono": "3005552348",
+      "email": "felipe.martinez@hospital.com",
+      "horario": "Miércoles a Domingo 10:00-18:00",
+      "fechaRegistro": "2025-02-10T09:45:00.000Z"
+    },
+    {
+      "id": 1707600100005,
+      "nombre": "Dra. Sofia Herrera Campos",
+      "cedulla": "9876543214",
+      "especialidad": "Dermatología",
+      "licencia": "MED-2024-005",
+      "telefono": "3005552349",
+      "email": "sofia.herrera@hospital.com",
+      "horario": "Lunes a Viernes 10:00-18:00",
+      "fechaRegistro": "2025-02-10T10:00:00.000Z"
+    },
+    {
+      "id": 1707600100006,
+      "nombre": "Dr. Gustavo Morales García",
+      "cedulla": "9876543215",
+      "especialidad": "Oftalmología",
+      "licencia": "MED-2024-006",
+      "telefono": "3005552350",
+      "email": "gustavo.morales@hospital.com",
+      "horario": "Martes a Viernes 08:00-16:00",
+      "fechaRegistro": "2025-02-10T10:15:00.000Z"
+    },
+    {
+      "id": 1707600100007,
+      "nombre": "Dr. Antonio López Sánchez",
+      "cedulla": "9876543216",
+      "especialidad": "Otorrinolaringología",
+      "licencia": "MED-2024-007",
+      "telefono": "3005552351",
+      "email": "antonio.lopez@hospital.com",
+      "horario": "Lunes a Jueves 09:00-17:00",
+      "fechaRegistro": "2025-02-10T10:30:00.000Z"
+    },
+    {
+      "id": 1707600100008,
+      "nombre": "Dra. Gabriela Rodríguez Cruz",
+      "cedulla": "9876543217",
+      "especialidad": "Psiquiatría",
+      "licencia": "MED-2024-008",
+      "telefono": "3005552352",
+      "email": "gabriela.rodriguez@hospital.com",
+      "horario": "Miércoles a Viernes 11:00-19:00",
+      "fechaRegistro": "2025-02-10T10:45:00.000Z"
+    }
+  ],
+  "citas": [
+    {
+      "id": 1707600200001,
+      "pacienteId": 1707600000001,
+      "doctorId": 1707600100001,
+      "fecha": "2026-02-15",
+      "hora": "10:00",
+      "motivo": "Revisión cardiovascular periódica",
+      "estado": "Programada",
+      "fechaRegistro": "2025-02-10T11:00:00.000Z"
+    },
+    {
+      "id": 1707600200002,
+      "pacienteId": 1707600000002,
+      "doctorId": 1707600100002,
+      "fecha": "2026-02-16",
+      "hora": "14:30",
+      "motivo": "Evaluación neurológica",
+      "estado": "Programada",
+      "fechaRegistro": "2025-02-10T11:15:00.000Z"
+    },
+    {
+      "id": 1707600200003,
+      "pacienteId": 1707600000003,
+      "doctorId": 1707600100003,
+      "fecha": "2026-02-17",
+      "hora": "09:00",
+      "motivo": "Examen pediátrico anual",
+      "estado": "Programada",
+      "fechaRegistro": "2025-02-10T11:30:00.000Z"
+    },
+    {
+      "id": 1707600200004,
+      "pacienteId": 1707600000004,
+      "doctorId": 1707600100004,
+      "fecha": "2026-02-18",
+      "hora": "15:00",
+      "motivo": "Evaluación de lesión en rodilla",
+      "estado": "Completada",
+      "fechaRegistro": "2025-02-10T11:45:00.000Z"
+    },
+    {
+      "id": 1707600200005,
+      "pacienteId": 1707600000005,
+      "doctorId": 1707600100005,
+      "fecha": "2026-02-19",
+      "hora": "11:00",
+      "motivo": "Consulta dermatológica",
+      "estado": "Programada",
+      "fechaRegistro": "2025-02-10T12:00:00.000Z"
+    },
+    {
+      "id": 1707600200006,
+      "pacienteId": 1707600000001,
+      "doctorId": 1707600100006,
+      "fecha": "2026-02-20",
+      "hora": "13:30",
+      "motivo": "Revisión oftalmológica",
+      "estado": "Programada",
+      "fechaRegistro": "2025-02-10T12:15:00.000Z"
+    }
+  ]
+}

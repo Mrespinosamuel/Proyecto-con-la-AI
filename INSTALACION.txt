@@ -1,0 +1,365 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    SISTEMA DE GESTIÓN HOSPITALARIA                           ║
+║                                                                              ║
+║          Aplicación Web para Administración de Pacientes, Doctores         ║
+║                            y Citas Médicas                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 INICIO RÁPIDO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Abre cualquiera de estos archivos HTML en tu navegador:
+   
+   📄 login.html          → Pantalla de autenticación (PRIMERO)
+   📄 index.html          → Aplicación principal
+   📄 inicio.html         → Página de bienvenida
+   📄 admin.html          → Panel de administración
+
+2. Crea una cuenta o usa estas credenciales de demo:
+   
+   Email: doctor@hospital.com
+   Contraseña: 123456
+
+3. ¡La aplicación está lista para usar!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 ESTRUCTURA DE ARCHIVOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AplicativoHospitalario/
+│
+├── 📄 login.html                    [Pantalla de autenticación - EMPEZAR AQUÍ]
+├── 📄 inicio.html                   [Página de bienvenida]
+├── 📄 index.html                    [Aplicación principal]
+├── 📄 admin.html                    [Panel administrativo]
+│
+├── 📁 css/
+│   └── styles.css                   [Estilos personalizados]
+│
+├── 📁 js/
+│   ├── auth.js                      [Sistema de autenticación]
+│   ├── app.js                       [Lógica principal]
+│   └── admin.js                     [Lógica admin]
+│
+├── 📄 datos_ejemplo.json            [Datos de prueba]
+│
+├── 📄 README.md                     [Documentación completa]
+├── 📄 AUTENTICACION.md              [Guía del sistema de auth]
+├── 📄 GUIA_RAPIDA.md                [Guía de usuario]
+├── 📄 DOCUMENTACION_TECNICA.md       [Documentación técnica]
+│
+└── 📄 INSTALACION.txt               [Este archivo]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✨ CARACTERÍSTICAS PRINCIPALES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Sistema de autenticación y autorización
+✓ Control de acceso basado en roles (Doctor/Paciente)
+✓ Gestión completa de pacientes (solo doctores)
+✓ Gestión de doctores con especialidades (solo doctores)
+✓ Agendamiento de citas (doctores y pacientes)
+✓ Almacenamiento en localStorage (sin servidor)
+✓ Importar/Exportar datos
+✓ Interfaz moderna y responsiva
+✓ Compatible con todos los navegadores modernos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛠️ REQUISITOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Navegador web moderno (Chrome, Firefox, Safari, Edge)
+✓ JavaScript habilitado
+✓ localStorage habilitado (por defecto en todos los navegadores)
+✓ Conexión a Internet (para cargar Bootstrap desde CDN)
+
+⚠️  NO requiere:
+    - Instalación de software
+    - Servidor web
+    - Base de datos
+    - Node.js o npm
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+� SISTEMA DE AUTENTICACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+La aplicación ahora requiere autenticación para ingresar.
+
+USUARIO DE DEMOSTRACIÓN:
+───────────────────────
+Email:      doctor@hospital.com
+Contraseña: 123456
+Rol:        Doctor (Acceso completo)
+
+CREAR NUEVA CUENTA:
+──────────────────
+1. Abre login.html
+2. Haz clic en "Crear Cuenta"
+3. Selecciona tu tipo:
+   - Doctor: Acceso completo a todo
+   - Paciente: Solo puede agendar citas
+4. Completa el formulario
+5. Haz clic en "Crear Cuenta"
+
+TIPOS DE USUARIOS:
+──────────────────
+DOCTOR:
+  ✓ Crear/editar/eliminar pacientes
+  ✓ Crear/editar/eliminar doctores
+  ✓ Crear/editar/eliminar citas
+  ✓ Acceso al panel administrativo
+  ✓ Importar/Exportar datos
+
+PACIENTE:
+  ✓ Agendar citas médicas para sí mismo
+  ✗ No puede editar pacientes
+  ✗ No puede editar doctores
+  ✗ No puede acceder al panel administrativo
+  ✗ Datos de paciente se rellenan automáticamente
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📖 GUÍA DE USO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMO DOCTOR:
+───────────
+
+PASO 1: REGISTRAR PACIENTES
+  1. Inicia sesión como doctor
+  2. Ve a la sección "Pacientes"
+  3. Completa el formulario:
+     - Nombre completo
+     - Cédula/ID
+     - Edad
+     - Género
+     - Teléfono
+     - Email
+     - Dirección
+  4. Haz clic en "Guardar Paciente"
+
+PASO 2: REGISTRAR DOCTORES
+  1. Ve a la sección "Doctores"
+  2. Completa el formulario con:
+     - Nombre del doctor
+     - Cédula/ID
+     - Especialidad
+     - Número de licencia
+     - Teléfono
+     - Email
+     - Horario de atención
+  3. Haz clic en "Guardar Doctor"
+
+PASO 3: AGENDAR CITAS
+  1. Ve a la sección "Citas"
+  2. Selecciona un paciente y un doctor
+  3. Elige la fecha (debe ser futura)
+  4. Selecciona la hora
+  5. Describe el motivo
+  6. Selecciona estado (Programada/Completada/Cancelada)
+  7. Haz clic en "Guardar Cita"
+
+PASO 4: ACCEDER AL PANEL ADMIN (OPCIONAL)
+  1. Ve a admin.html
+  2. Puedes:
+     - Descargar datos en JSON (backup)
+     - Importar datos de un archivo JSON
+     - Ver estadísticas
+     - Cargar datos de ejemplo
+
+COMO PACIENTE:
+──────────────
+
+PASO 1: INICIAR SESIÓN
+  1. Abre login.html
+  2. Inicia sesión con tu email y contraseña
+  3. Solo verás la sección de "Citas"
+
+PASO 2: AGENDAR UNA CITA
+  1. El formulario mostrará tu nombre automáticamente
+  2. Selecciona un doctor disponible
+  3. Elige la fecha (debe ser futura) y hora
+  4. Describe el motivo de la consulta
+  5. Haz clic en "Guardar Cita"
+
+PASO 3: VER MIS CITAS
+  1. En la lista de citas verás todas las que has agendado
+  2. Puedes editar o eliminar citas agendadas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+───────────────────────────
+1. Abre index.html o haz clic en "Ir a la Aplicación" desde inicio.html
+2. Completa el formulario de pacientes con:
+   - Nombre completo
+   - Cédula/Documento
+   - Edad
+   - Género
+   - Teléfono
+   - Email
+   - Dirección
+3. Haz clic en "Guardar Paciente"
+
+PASO 2: REGISTRAR DOCTORES
+──────────────────────────
+1. Ve a la sección "Doctores"
+2. Completa el formulario con:
+   - Nombre del doctor
+   - Cédula/Documento
+   - Especialidad (elige del desplegable)
+   - Número de licencia
+   - Teléfono
+   - Email
+   - Horario de atención
+3. Haz clic en "Guardar Doctor"
+
+PASO 3: AGENDAR CITAS
+────────────────────
+1. Ve a la sección "Citas"
+2. Selecciona un paciente y un doctor
+3. Elige la fecha y hora
+4. Describe el motivo de la consulta
+5. Selecciona el estado (Programada, Completada, Cancelada)
+6. Haz clic en "Guardar Cita"
+
+PASO 4: GESTIONAR REGISTROS
+───────────────────────────
+- Haz clic en el lápiz (✏️) para editar cualquier registro
+- Haz clic en el icono de basura (🗑️) para eliminar registros
+- Confirma la eliminación en el modal
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💾 RESPALDO Y RECUPERACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PARA RESPALDAR TUS DATOS:
+1. Abre admin.html (o busca "Panel Admin" en inicio.html)
+2. Haz clic en "Descargar JSON"
+3. El archivo se guardará en tu computadora
+
+PARA RESTAURAR DATOS:
+1. Abre admin.html
+2. Selecciona el archivo JSON descargado
+3. Haz clic en "Importar"
+4. Los datos se cargarán automáticamente
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 DOCUMENTACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AUTENTICACION.md
+────────────────
+Guía completa del sistema de login, registro y control de permisos.
+
+README.md
+─────────
+Descripción general del proyecto, características y cómo usar la aplicación.
+
+GUIA_RAPIDA.md
+──────────────
+Guía paso a paso para usuarios nuevos con ejemplos prácticos.
+
+DOCUMENTACION_TECNICA.md
+────────────────────────
+Documentación técnica para desarrolladores que deseen extender la aplicación.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 SOLUCIÓN DE PROBLEMAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+P: No puedo iniciar sesión
+R: Verifica que:
+   1. El email y contraseña sean correctos
+   2. El email sea exactamente como fue registrado
+   3. localStorage esté habilitado
+   4. Intenta crear una nueva cuenta
+
+P: Me dice "Acceso denegado" al abrir admin.html
+R: Solo los doctores pueden acceder al panel admin.
+   Inicia sesión como doctor.
+
+P: No veo la sección de "Pacientes" ni "Doctores"
+R: Esto es correcto si eres paciente.
+   Los pacientes solo ven citas.
+   
+P: La página no carga correctamente
+R: Intenta:
+   1. Actualizar la página (F5)
+   2. Limpiar caché del navegador (Ctrl+Shift+Del)
+   3. Abrir en modo incógnito
+   4. Verificar que localStorage esté habilitado
+
+P: Los datos se perdieron después de cerrar el navegador
+R: Verifica que localStorage esté habilitado:
+   1. Abre Herramientas de Desarrollador (F12)
+   2. Ve a la pestaña Console
+   3. Escribe: localStorage.setItem('test', 'test')
+   4. Si no hay error, localStorage está habilitado
+
+P: Los datos no se guardan
+R: Verifica que localStorage esté habilitado:
+   1. Abre las herramientas de desarrollador (F12)
+   2. Ve a Console y ejecuta: localStorage.setItem('test', 'test')
+   3. Si no hay error, localStorage está habilitado
+
+P: No puedo agendar citas con fechas pasadas
+R: Esto es intencional por seguridad. Solo puedes agendar citas en fechas futuras.
+
+P: Al eliminar un paciente/doctor, también se eliminan sus citas
+R: Esto es correcto. Se elimina automáticamente todo lo asociado.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⌨️ ATAJOS DE TECLADO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+F12                 Abre las herramientas del desarrollador
+Ctrl+F              Busca en la página
+Ctrl+Shift+Del      Limpia caché y cookies
+F5                  Recarga la página
+Ctrl+R              Recarga la página (alternativo)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🌐 NAVEGADORES SOPORTADOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Google Chrome (versión 90+)
+✓ Mozilla Firefox (versión 88+)
+✓ Safari (versión 14+)
+✓ Microsoft Edge (versión 90+)
+✓ Opera (versión 76+)
+✓ Navegadores basados en Chromium
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 TIPS Y TRUCOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Registra doctores primero, luego pacientes, finalmente citas
+2. Usa el botón "Cargar Datos de Ejemplo" en admin.html para ver cómo funciona
+3. Prueba la búsqueda con Ctrl+F en las listas
+4. Respaldo tus datos regularmente usando el panel admin
+5. Los datos solo se guardan en tu navegador, no en servidores externos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📞 SOPORTE Y CONTACTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Para más información, consulta:
+- README.md (descripción general)
+- GUIA_RAPIDA.md (guía de usuario)
+- DOCUMENTACION_TECNICA.md (detalles técnicos)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 INFORMACIÓN GENERAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Versión:        1.0
+Fecha:          Febrero 2026
+Licencia:       Libre para uso educativo y comercial
+Tecnologías:   HTML5, CSS3, JavaScript, Bootstrap 5.3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+¡BIENVENIDO AL SISTEMA DE GESTIÓN HOSPITALARIA!
+
+Abre inicio.html en tu navegador para empezar.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

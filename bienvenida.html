@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido - Hospital Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .welcome-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+        .hospital-icon {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        .demo-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .demo-box h5 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .credential {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            color: #856404;
+            border-bottom: 1px solid #ffe69c;
+        }
+        .credential:last-child {
+            border-bottom: none;
+        }
+        .credential-label {
+            font-weight: 600;
+        }
+        .credential-value {
+            font-family: 'Courier New', monospace;
+        }
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn-action {
+            padding: 14px 24px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        .btn-diagnostic {
+            background: #f0f4ff;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        .btn-diagnostic:hover {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+        }
+        @media (max-width: 600px) {
+            .welcome-card {
+                padding: 30px 20px;
+            }
+            .btn-group {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-card">
+        <div class="hospital-icon">
+            <i class="bi bi-hospital"></i>
+        </div>
+        <h1>Sistema de Gestión Hospitalaria</h1>
+        <p class="subtitle">Acceso a la administración hospitalaria</p>
+
+        <div class="demo-box">
+            <h5>📋 Cuenta de Demostración</h5>
+            <div class="credential">
+                <span class="credential-label">Email:</span>
+                <span class="credential-value">doctor@hospital.com</span>
+            </div>
+            <div class="credential">
+                <span class="credential-label">Contraseña:</span>
+                <span class="credential-value">123456</span>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="login.html" class="btn-action btn-login">
+                <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+            </a>
+            <a href="diagnostico.html" class="btn-action btn-diagnostic">
+                <i class="bi bi-tools"></i> Diagnóstico
+            </a>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #999; font-size: 0.9rem;">
+            <i class="bi bi-info-circle"></i> Si tienes problemas, abre el navegador en modo sin incógnita y prueba con un servidor local
+        </div>
+    </div>
+</body>
+</html>

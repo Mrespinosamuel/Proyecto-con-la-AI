@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico - Sistema de Gestión Hospitalaria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+            padding: 20px;
+        }
+        .diagnostico-card {
+            margin-bottom: 15px;
+        }
+        .estado-ok {
+            border-left: 4px solid #28a745;
+            background-color: #d4edda;
+        }
+        .estado-error {
+            border-left: 4px solid #dc3545;
+            background-color: #f8d7da;
+        }
+        .estado-warning {
+            border-left: 4px solid #ffc107;
+            background-color: #fff3cd;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">🏥 Diagnóstico del Sistema</h1>
+        
+        <div id="diagnosticsContainer"></div>
+        
+        <div class="mt-4 p-3 bg-light rounded">
+            <h5>📋 Pasos que completó el diagnóstico:</h5>
+            <ol id="pasosList"></ol>
+        </div>
+
+        <div class="mt-3">
+            <button class="btn btn-primary" onclick="location.href='login.html'">
+                Ir a Login →
+            </button>
+            <button class="btn btn-secondary" onclick="location.href='index.html'">
+                Ir a Aplicación →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const diagnosticos = [];
+        const pasos = [];
+
+        function agregarDiagnostico(titulo, estado, mensaje) {
+            diagnosticos.push({ titulo, estado, mensaje });
+            pasos.push(`✓ Verificó: ${titulo}`);
+            renderizar();
+        }
+
+        function renderizar() {
+            const container = document.getElementById('diagnosticsContainer');
+            container.innerHTML = diagnosticos.map((d, i) => `
+                <div class="card diagnostico-card">
+                    <div class="card-body estado-${d.estado}">
+                        <h5>${i + 1}. ${d.titulo}</h5>
+                        <p class="mb-0"><strong>Estado:</strong> ${d.estado === 'ok' ? '✓ OK' : d.estado === 'error' ? '✗ ERROR' : '⚠ WARNING'}</p>
+                        <p class="mb-0"><strong>Detalle:</strong> ${d.mensaje}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const pasosList = document.getElementById('pasosList');
+            pasosList.innerHTML = pasos.map(p => `<li>${p}</li>`).join('');
+        }
+
+        // 1. Verificar localStorage
+        try {
+            localStorage.setItem('test', 'test');
+            localStorage.removeItem('test');
+            agregarDiagnostico('localStorage API', 'ok', 'localStorage está disponible y funcionando');
+        } catch (e) {
+            agregarDiagnostico('localStorage API', 'error', `localStorage no está disponible: ${e.message}`);
+        }
+
+        // 2. Verificar usuarios en localStorage
+        try {
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            if (usuarios.length > 0) {
+                agregarDiagnostico('Base de datos de usuarios', 'ok', `${usuarios.length} usuario(s) encontrado(s). Demo: ${usuarios[0].email}`);
+            } else {
+                agregarDiagnostico('Base de datos de usuarios', 'warning', 'No hay usuarios registrados');
+            }
+        } catch (e) {
+            agregarDiagnostico('Base de datos de usuarios', 'error', `Error al leer usuarios: ${e.message}`);
+        }
+
+        // 3. Verificar usuario autenticado
+        try {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual') || 'null');
+            if (usuarioActual) {
+                agregarDiagnostico('Sesión actual', 'ok', `Usuario autenticado: ${usuarioActual.nombre} (${usuarioActual.rol})`);
+            } else {
+                agregarDiagnostico('Sesión actual', 'warning', 'No hay usuario autenticado - deberías estar en login.html');
+            }
+        } catch (e) {
+            agregarDiagnostico('Sesión actual', 'error', `Error al verificar sesión: ${e.message}`);
+        }
+
+        // 4. Verificar Bootstrap
+        if (typeof bootstrap !== 'undefined') {
+            agregarDiagnostico('Bootstrap JS', 'ok', 'Bootstrap cargado correctamente');
+        } else {
+            agregarDiagnostico('Bootstrap JS', 'error', 'Bootstrap no está cargado');
+        }
+
+        // 5. Verificar auth.js
+        if (typeof AuthManager !== 'undefined') {
+            agregarDiagnostico('AuthManager (auth.js)', 'ok', 'Clase AuthManager disponible');
+        } else {
+            agregarDiagnostico('AuthManager (auth.js)', 'warning', 'AuthManager no está definida - ¿auth.js cargó?');
+        }
+
+        // 6. Verificar variable global auth
+        if (typeof auth !== 'undefined') {
+            agregarDiagnostico('Instancia global auth', 'ok', `Variable auth disponible, isAuthenticated: ${auth.isAuthenticated()}`);
+        } else {
+            agregarDiagnostico('Instancia global auth', 'error', 'Variable auth no está definida');
+        }
+
+        // 7. Verificar elementos del DOM en index.html
+        const elementosIndex = [
+            'nombreUsuario', 'estadoRol', 'navPacientes', 'navDoctores',
+            'seccionPacientes', 'seccionDoctores', 'seccionCitas', 'navCitas',
+            'divPacienteCita', 'divPacienteActual', 'pacienteActual', 
+            'fechaCita', 'btnCerrarSesion'
+        ];
+        
+        const elementosFaltantes = elementosIndex.filter(id => !document.getElementById(id));
+        if (elementosFaltantes.length === 0) {
+            agregarDiagnostico('Elementos de index.html', 'ok', 'Todos los elementos requeridos están presentes');
+        } else {
+            agregarDiagnostico('Elementos de index.html', 'warning', `${elementosFaltantes.length} elemento(s) faltante(s): ${elementosFaltantes.join(', ')}`);
+        }
+
+        // 8. Verificar elementos del DOM en login.html
+        const elementosLogin = [
+            'mensajeAlerta', 'btnLogin', 'btnRegistro', 'tabLogin', 'tabRegistro',
+            'formLogin', 'emailLogin', 'passwordLogin', 'formRegistro',
+            'nombreRegistro', 'emailRegistro', 'passwordRegistro', 
+            'passwordConfirm', 'rolRegistro', 'btnRolDoctor', 'btnRolPaciente'
+        ];
+        
+        const elementosLoginFaltantes = elementosLogin.filter(id => !document.getElementById(id));
+        if (elementosLoginFaltantes.length === 0) {
+            agregarDiagnostico('Elementos de login.html', 'ok', 'Todos los elementos de login están presentes');
+        } else {
+            agregarDiagnostico('Elementos de login.html', 'warning', `${elementosLoginFaltantes.length} elemento(s) de login faltante(s)`);
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

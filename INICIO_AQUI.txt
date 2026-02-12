@@ -1,0 +1,82 @@
+╔════════════════════════════════════════════════════════════════╗
+║         INSTRUCCIONES RÁPIDAS - SISTEMA HOSPITALARIO          ║
+║                    Lee esto PRIMERO                            ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ PASO 1: ABRE UNO DE ESTOS ARCHIVOS EN TU NAVEGADOR
+═════════════════════════════════════════════════════
+
+   OPCIÓN A - Recomendado (Sin errores esperados):
+   ├─ Abre: bienvenida.html
+   └─ Haz clic en "Iniciar Sesión"
+
+   OPCIÓN B - Si hay problemas (Diagnóstico):
+   ├─ Abre: diagnostico.html
+   └─ Verifica que todo funcione correctamente
+
+   OPCIÓN C - Servidor Local (Si nada funciona):
+   ├─ Ejecuta: iniciar_servidor.bat (Windows)
+   ├─ Abre: http://localhost:8000/bienvenida.html
+   └─ Disfruta sin problemas
+
+
+📋 CREDENCIALES DE DEMOSTRACIÓN
+═════════════════════════════════
+
+   Email:        doctor@hospital.com
+   Contraseña:   123456
+   Rol:          Doctor
+
+
+🔧 SOLUCIÓN DE PROBLEMAS
+═════════════════════════
+
+   ❌ "Página en blanco"
+   ✓ Solución:
+     1. Presiona F12 para abrir consola
+     2. Ve a pestaña "Console"
+     3. Reporta qué error ves en ROJO
+
+   ❌ "localStorage error"
+   ✓ Solución:
+     1. Cierra modo incógnita/privado
+     2. O usa iniciar_servidor.bat
+
+   ❌ "Todavía no funciona"
+   ✓ Solución:
+     1. Abre diagnostico.html
+     2. Ve qué está fallando
+     3. Reporta los elementos en ERROR
+
+
+📚 MÁS INFORMACIÓN
+══════════════════════
+
+   - CAMBIOS_REALIZADOS.md ......... Lo que se arreglñó
+   - README_DIAGNOSTICO.txt ........ Guía detallada
+   - AUTENTICACION.md .............. Cómo funciona el login
+
+
+🚀 FLUJO DE USO ESPERADO
+════════════════════════════
+
+   1. Abre bienvenida.html
+   2. Haz clic en "Iniciar Sesión"
+   3. Ingresa doctor@hospital.com / 123456
+   4. ¡Accede a la aplicación!
+
+
+💡 CONSEJO
+═══════════
+
+   Si accedes desde un archivo local (file://), algunos
+   navegadores restringen localStorage. 
+   
+   SOLUCIÓN: Usa iniciar_servidor.bat para un servidor local.
+
+
+════════════════════════════════════════════════════════════════
+
+                         ¡LISTO PARA EMPEZAR! 🚀
+
+════════════════════════════════════════════════════════════════

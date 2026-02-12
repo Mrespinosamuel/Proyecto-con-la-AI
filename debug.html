@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Sistema Hospitalario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f5f5;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+        }
+        .debug-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .debug-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        .debug-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .debug-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+        .debug-label {
+            color: #667eea;
+            font-weight: bold;
+        }
+        .debug-value {
+            color: #333;
+        }
+        .status-ok {
+            color: #28a745;
+        }
+        .status-error {
+            color: #dc3545;
+        }
+        .status-warning {
+            color: #ffc107;
+        }
+        button {
+            margin-top: 15px;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 4px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .test-button {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>🔍 Panel de Diagnóstico - Sistema Hospitalario</h1>
+        <hr>
+
+        <!-- Autenticación -->
+        <div class="debug-section">
+            <div class="debug-title">Autenticación</div>
+            <div id="authStatus"></div>
+        </div>
+
+        <!-- localStorage -->
+        <div class="debug-section">
+            <div class="debug-title">Estado de localStorage</div>
+            <div id="storageStatus"></div>
+        </div>
+
+        <!-- Elementos DOM -->
+        <div class="debug-section">
+            <div class="debug-title">Elementos del Formulario</div>
+            <div id="domElements"></div>
+        </div>
+
+        <!-- Event Listeners -->
+        <div class="debug-section">
+            <div class="debug-title">Event Listeners Registrados</div>
+            <div id="eventListeners"></div>
+        </div>
+
+        <!-- Pruebas Manuales -->
+        <div class="debug-section">
+            <div class="debug-title">Pruebas Manuales</div>
+            <button class="btn btn-primary test-button" id="testLocalStorage">Test localStorage</button>
+            <button class="btn btn-warning test-button" id="testFormSubmit">Test Form Submit</button>
+            <button class="btn btn-info test-button" id="testEventListener">Test Event Listener</button>
+            <button class="btn btn-success test-button" id="clearCache">Limpiar Cache</button>
+            <button class="btn btn-danger test-button" id="goToIndex">Ir a index.html</button>
+        </div>
+
+        <!-- Consola de salida -->
+        <div class="debug-section">
+            <div class="debug-title">Consola de Salida</div>
+            <div class="console-output" id="consoleOutput">Esperando pruebas...</div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        let consoleLog = [];
+
+        function log(msg) {
+            consoleLog.push(msg);
+            document.getElementById('consoleOutput').textContent = consoleLog.join('\n');
+        }
+
+        function clearLog() {
+            consoleLog = [];
+            document.getElementById('consoleOutput').textContent = 'Consola limpiada...';
+        }
+
+        // Capturar console.log
+        const originalLog = console.log;
+        console.log = function(...args) {
+            log('[LOG] ' + args.join(' '));
+            originalLog.apply(console, args);
+        };
+
+        // Diagnosticar autenticación
+        function checkAuth() {
+            clearLog();
+            log('=== DIAGNÓSTICO DE AUTENTICACIÓN ===');
+            log('');
+            
+            const usuarioActual = localStorage.getItem('usuarioActual');
+            log('usuarioActual en localStorage: ' + (usuarioActual ? 'SÍ EXISTE' : 'NO EXISTE'));
+            
+            if (usuarioActual) {
+                try {
+                    const usuario = JSON.parse(usuarioActual);
+                    log('Usuario: ' + usuario.nombre);
+                    log('Email: ' + usuario.email);
+                    log('Rol: ' + usuario.rol);
+                    log('');
+                    log('✓ AUTENTICACIÓN OK - Usuario logueado');
+                } catch (e) {
+                    log('✗ ERROR: JSON inválido en usuarioActual');
+                    log('Error: ' + e.message);
+                }
+            } else {
+                log('✗ ERROR: Usuario no logueado - necesitas hacer login primero');
+                log('Abre login.html y prueba con:');
+                log('  Email: doctor@hospital.com');
+                log('  Contraseña: 123456');
+            }
+        }
+
+        // Diagnosticar localStorage
+        function checkStorage() {
+            clearLog();
+            log('=== DIAGNÓSTICO DE LOCALSTORAGE ===');
+            log('');
+            
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                log('✓ localStorage disponible - OK');
+            } catch (e) {
+                log('✗ ERROR: localStorage no disponible');
+                log('Solución: Abre la aplicación con un servidor local, no con file://');
+                return;
+            }
+            
+            log('');
+            log('Datos almacenados:');
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            log('  - Usuarios: ' + usuarios.length);
+            
+            const pacientes = JSON.parse(localStorage.getItem('pacientes') || '[]');
+            log('  - Pacientes: ' + pacientes.length);
+            
+            const doctores = JSON.parse(localStorage.getItem('doctores') || '[]');
+            log('  - Doctores: ' + doctores.length);
+            
+            const citas = JSON.parse(localStorage.getItem('citas') || '[]');
+            log('  - Citas: ' + citas.length);
+        }
+
+        // Diagnosticar elementos DOM
+        function checkDOM() {
+            clearLog();
+            log('=== DIAGNÓSTICO DE ELEMENTOS DOM ===');
+            log('');
+            
+            const elementos = [
+                { id: 'formCita', required: true },
+                { id: 'pacienteCita', required: true },
+                { id: 'doctorCita', required: true },
+                { id: 'fechaCita', required: true },
+                { id: 'horaCita', required: true },
+                { id: 'motivoCita', required: true },
+                { id: 'estadoCita', required: true },
+                { id: 'idCita', required: true },
+                { id: 'modalConfirmar', required: true },
+                { id: 'navPacientes', required: false },
+                { id: 'navDoctores', required: false }
+            ];
+            
+            elementos.forEach(el => {
+                const elemento = document.getElementById(el.id);
+                const existe = elemento ? 'SÍ' : 'NO';
+                const marca = elemento ? '✓' : '✗';
+                const tipo = elemento ? elemento.tagName : 'N/A';
+                log(marca + ' ' + el.id + ' (' + tipo + '): ' + existe + (el.required ? ' [REQUERIDO]' : ''));
+            });
+        }
+
+        // Verificar que se pueda hacer submit al formulario
+        function testFormSubmission() {
+            clearLog();
+            log('=== TEST DE ENVÍO DE FORMULARIO ===');
+            log('');
+            
+            const form = document.getElementById('formCita');
+            if (!form) {
+                log('✗ ERROR: No se encontró formCita');
+                return;
+            }
+            
+            log('✓ Formulario encontrado');
+            log('Validez del formulario: ' + form.checkValidity());
+            log('');
+            
+            // Intentar enviar
+            log('Enviando evento submit...');
+            const event = new Event('submit', { cancelable: true });
+            form.dispatchEvent(event);
+            log('Evento submit disparado');
+        }
+
+        // Verificar que exista el event listener
+        function testEventListener() {
+            clearLog();
+            log('=== TEST DE EVENT LISTENERS ===');
+            log('');
+            
+            const form = document.getElementById('formCita');
+            if (!form) {
+                log('✗ ERROR: No se encontró formCita');
+                return;
+            }
+            
+            log('Asignando event listener de prueba a formCita...');
+            
+            // Crear un listener para ver si funciona
+            const testListener = function(e) {
+                e.preventDefault();
+                log('✓✓✓ ¡EVENTO SUBMIT CAPTURADO! ✓✓✓');
+                log('El formulario está respondiendo a eventos.');
+            };
+            
+            form.addEventListener('submit', testListener);
+            log('✓ Event listener asignado');
+            log('');
+            log('Disparando evento submit de prueba...');
+            
+            const event = new Event('submit', { cancelable: true });
+            form.dispatchEvent(event);
+        }
+
+        // Limpiar localStorage
+        function clearCacheData() {
+            clearLog();
+            log('=== LIMPIANDO CACHÉ ===');
+            log('');
+            
+            try {
+                localStorage.clear();
+                sessionStorage.clear();
+                log('✓ Cache limpiado');
+                log('Recargando página...');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            } catch (e) {
+                log('✗ ERROR al limpiar cache: ' + e.message);
+            }
+        }
+
+        // Event listeners para botones de prueba
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar diagnóstico de autenticación
+            checkAuth();
+
+            document.getElementById('testLocalStorage').addEventListener('click', checkStorage);
+            document.getElementById('testEventListener').addEventListener('click', function() {
+                checkDOM();
+                log('');
+                testEventListener();
+            });
+            document.getElementById('testFormSubmit').addEventListener('click', testFormSubmission);
+            document.getElementById('clearCache').addEventListener('click', clearCacheData);
+            
+            document.getElementById('goToIndex').addEventListener('click', function() {
+                if (auth.isAuthenticated()) {
+                    window.location.href = 'index.html';
+                } else {
+                    alert('No estás autenticado. Primero haz login.');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

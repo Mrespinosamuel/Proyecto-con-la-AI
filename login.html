@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autenticación - Sistema de Gestión Hospitalaria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --success-color: #198754;
+            --info-color: #0dcaf0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .contenedor-auth {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .card-auth {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header-auth {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header-auth i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .header-auth h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header-auth p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .body-auth {
+            padding: 40px;
+        }
+
+        .rol-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn-rol {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .btn-rol:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .btn-rol.activo {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            color: #667eea;
+        }
+
+        .btn-rol i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-toggle {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+            margin-top: 15px;
+        }
+
+        .btn-toggle:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .tabs-auth {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #999;
+            cursor: pointer;
+            margin-right: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert {
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 20px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-rol {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .info-rol strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 480px) {
+            .body-auth {
+                padding: 30px 20px;
+            }
+
+            .rol-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .header-auth {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-auth">
+        <div class="card-auth">
+            <!-- Header -->
+            <div class="header-auth">
+                <i class="bi bi-hospital"></i>
+                <h2>Hospital Management</h2>
+                <p>Sistema de Gestión Hospitalaria</p>
+            </div>
+
+            <!-- Body -->
+            <div class="body-auth">
+                <div id="mensajeAlerta"></div>
+
+                <!-- Tabs -->
+                <div class="tabs-auth">
+                    <button class="tab-btn active" id="btnLogin">Iniciar Sesión</button>
+                    <button class="tab-btn" id="btnRegistro">Crear Cuenta</button>
+                </div>
+
+                <!-- TAB: LOGIN -->
+                <div id="tabLogin" class="tab-content active">
+                    <form id="formLogin">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="bi bi-envelope"></i> Email
+                            </label>
+                            <input type="email" class="form-control" id="emailLogin" placeholder="correo@ejemplo.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="bi bi-lock"></i> Contraseña
+                            </label>
+                            <input type="password" class="form-control" id="passwordLogin" placeholder="Tu contraseña" required>
+                        </div>
+
+                        <button type="submit" class="btn-auth btn-login">
+                            <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                        </button>
+                    </form>
+
+                    <div class="info-rol mt-3">
+                        <strong>Demo:</strong> Prueba con email: <code>doctor@hospital.com</code> y contraseña: <code>123456</code>
+                    </div>
+                </div>
+
+                <!-- TAB: REGISTRO -->
+                <div id="tabRegistro" class="tab-content">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-person"></i> Tipo de Usuario
+                        </label>
+                        <div class="rol-selector">
+                            <div class="btn-rol activo" id="btnRolDoctor" data-rol="doctor">
+                                <i class="bi bi-person-badge-fill"></i>
+                                Doctor
+                            </div>
+                            <div class="btn-rol" id="btnRolPaciente" data-rol="paciente">
+                                <i class="bi bi-person-heart"></i>
+                                Paciente
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="formRegistro">
+                        <input type="hidden" id="rolRegistro" value="doctor">
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="bi bi-person"></i> Nombre Completo
+                            </label>
+                            <input type="text" class="form-control" id="nombreRegistro" placeholder="Tu nombre" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="bi bi-envelope"></i> Email
+                            </label>
+                            <input type="email" class="form-control" id="emailRegistro" placeholder="correo@ejemplo.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="bi bi-lock"></i> Contraseña
+                            </label>
+                            <input type="password" class="form-control" id="passwordRegistro" placeholder="Mínimo 6 caracteres" required minlength="6">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="bi bi-lock"></i> Confirmar Contraseña
+                            </label>
+                            <input type="password" class="form-control" id="passwordConfirm" placeholder="Confirma la contraseña" required>
+                        </div>
+
+                        <button type="submit" class="btn-auth btn-login">
+                            <i class="bi bi-person-plus"></i> Crear Cuenta
+                        </button>
+                    </form>
+
+                    <div id="infoRolActual" class="info-rol">
+                        <strong><i class="bi bi-info-circle"></i> Doctor:</strong> Acceso completo a toda la aplicación (pacientes, doctores, citas)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
